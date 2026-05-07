@@ -80,6 +80,27 @@ public class CamisetaController implements CamisetaRepository {
 
         return null;
     }
+    public int quantidadeCamisetas() {
+        return listaCamisetas.size();
+    }
+    
+    public void filtrarPorTamanho(String tamanho) {
+
+        boolean encontrada = false;
+
+        for (var camiseta : listaCamisetas) {
+
+            if (camiseta.getTamanho().equalsIgnoreCase(tamanho)) {
+
+                camiseta.visualizar();
+                encontrada = true;
+            }
+        }
+
+        if (!encontrada) {
+            System.out.println("Nenhuma camiseta encontrada nesse tamanho.");
+        }
+    }
 
 }
 

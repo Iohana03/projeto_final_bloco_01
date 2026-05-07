@@ -25,15 +25,17 @@ public class Menu {
 			System.out.println("            2 - LISTE TODAS AS CAMISETAS DISPONÍVEIS              ");
 			System.out.println("            3 - ATUALIZE AS CAMISETAS JÁ CADASTRADAS          ");
 			System.out.println("            4 - EXCLUA ALGUMA OPÇÃO DE CAMISETA            ");
-			System.out.println("            5 - SAIR                                          ");
+			System.out.println("            5 - FILTRAR CAMISETAS POR TAMANHO                                        ");
+			System.out.println("            6 - SAIR                                         ");
 			System.out.println("                                                     ");
 			System.out.println("*****************************************************");
 			System.out.println(" ENTRE COM A OPÇÃO DESEJADA:                         ");
 			System.out.println("                                                     ");
 
 			opcao = leia.nextInt();
+			leia.nextLine();
 
-			if (opcao == 5) {
+			if (opcao == 6) {
 				System.out.println("\nLOJA CAMISETAS PERSONALIZADAS, AQUI A SUA IDEIA VIRA REALIDADE!");
 				sobre();
 				leia.close();
@@ -43,7 +45,7 @@ public class Menu {
 			case 1:
 
 				System.out.println("Cadastrar Camiseta\n");
-				leia.nextLine();
+			
 
 				System.out.println("Modelo: ");
 				String modelo = leia.nextLine();
@@ -65,9 +67,11 @@ public class Menu {
 
 			case 2:
 				System.out.println("Listar todas as camisetas cadastradas: \n\n");
-				camisetas.listarTodas();
-				keyPress(leia);
-				break;
+			    camisetas.listarTodas();
+			    System.out.println("\nTotal de camisetas cadastradas: "
+			            + camisetas.quantidadeCamisetas());
+			    keyPress(leia);
+			    break;
 			case 3:
 				System.out.println("Atualize as camisetas já cadastradas\n\n");
 
@@ -102,6 +106,18 @@ public class Menu {
 				camisetas.deletar(idDelete);
 				keyPress(leia);
 				break;
+			case 5:
+
+			    System.out.println("Filtrar camisetas por tamanho\n");
+
+			    System.out.println("Digite o tamanho desejado:");
+			    System.out.println("P / M / G / GG");
+			    String tamanhoFiltro = leia.nextLine();
+
+			    camisetas.filtrarPorTamanho(tamanhoFiltro);
+
+			    keyPress(leia);
+			    break;
 
 			default:
 				System.out.println("\nOpção Inválida!\n");
